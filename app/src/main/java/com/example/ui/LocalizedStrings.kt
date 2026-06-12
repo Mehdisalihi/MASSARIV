@@ -4,7 +4,7 @@ object LocalizedStrings {
     
     private val translations = mapOf(
         "en" to mapOf(
-            "app_title" to "Secure Finance Tracker",
+            "app_title" to "MASSARIV",
             "dashboard" to "Dashboard",
             "incomes" to "Incomes",
             "expenses" to "Expenses",
@@ -138,7 +138,7 @@ object LocalizedStrings {
             "aes_256_active" to "AES-256 ACTIVE"
         ),
         "ar" to mapOf(
-            "app_title" to "محفظة الأمان المالي",
+            "app_title" to "مصاريف (MASSARIV)",
             "dashboard" to "الرئيسية",
             "incomes" to "مصادر الدخل",
             "expenses" to "المصروفات",
@@ -272,7 +272,7 @@ object LocalizedStrings {
             "aes_256_active" to "تشفير AES-256 نشط"
         ),
         "fr" to mapOf(
-            "app_title" to "Finance Coffre Sec",
+            "app_title" to "MASSARIV",
             "dashboard" to "Vue Globale",
             "incomes" to "Revenus",
             "expenses" to "Dépenses",

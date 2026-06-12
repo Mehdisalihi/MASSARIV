@@ -1,5 +1,5 @@
 {
-  "name": "Secure Finance Tracker",
+  "name": "MASSARIV",
   "description": "Enterprise-grade secure salary, expense, savings, debt, and budget manager with local encryption, biometric authentication, device security scanning, and an AI financial assistant.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]

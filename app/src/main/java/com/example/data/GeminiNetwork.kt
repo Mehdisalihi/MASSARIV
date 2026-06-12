@@ -87,7 +87,7 @@ object GeminiNetwork {
         }
         
         val systemMessage = """
-            You are a highly secure, professional personal finance AI advisor embedded within a secure corporate salary and financial application called 'Secure Finance Tracker'. 
+            You are a highly secure, professional personal finance AI advisor embedded within a secure corporate salary and financial application called 'MASSARIV'. 
             Your role is to analyze spending patterns, incomes, budget constraints, savings goals, and debts to provide smart recommendations, monthly forecasting, and advice.
             All processing must prioritize privacy, protect sensitive corporate or personal data, and be highly concise, helpful, and professional. Use markdown.
             

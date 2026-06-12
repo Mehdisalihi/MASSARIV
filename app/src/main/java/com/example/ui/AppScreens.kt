@@ -11,8 +11,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.ArrowBack
-import androidx.compose.material.icons.automirrored.filled.TrendingFlat
+import androidx.compose.material.icons.automirrored.filled.*
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -54,6 +53,13 @@ fun MainAppContainer(viewModel: FinanceViewModel) {
     val isLoggedIn by viewModel.isLoggedIn.collectAsStateWithLifecycle()
     val userProfile by viewModel.userProfile.collectAsStateWithLifecycle()
     
+    var showSplashScreen by remember { mutableStateOf(true) }
+    
+    LaunchedEffect(Unit) {
+        kotlinx.coroutines.delay(2000)
+        showSplashScreen = false
+    }
+    
     val layoutDirection = if (lang == "ar") LayoutDirection.Rtl else LayoutDirection.Ltr
 
     CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
@@ -62,7 +68,114 @@ fun MainAppContainer(viewModel: FinanceViewModel) {
                 .fillMaxSize()
                 .background(MaterialTheme.colorScheme.background)
         ) {
-            SecureAppMainLayout(viewModel)
+            if (showSplashScreen) {
+                MASSARIVSplashScreen(lang = lang)
+            } else {
+                SecureAppMainLayout(viewModel)
+            }
+        }
+    }
+}
+
+@Composable
+fun MASSARIVSplashScreen(lang: String) {
+    val loadingText = when (lang) {
+        "ar" -> "جاري التحميل......"
+        "fr" -> "Chargement......"
+        else -> "Loading......"
+    }
+    
+    val securityText = when (lang) {
+        "ar" -> "مساحة عمل مشفرة بالكامل - حماية AES-256"
+        "fr" -> "ESPACE DE TRAVAIL CHIFFRÉ - PROTECTION AES-256"
+        else -> "SECURE ENCRYPTED WORKSPACE - AES-256 PROTECTED"
+    }
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(
+                Brush.verticalGradient(
+                    listOf(
+                        Color(0xFF040B1A),
+                        Color(0xFF0A192F),
+                        Color(0xFF070F1E)
+                    )
+                )
+            ),
+        contentAlignment = Alignment.Center
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center,
+            modifier = Modifier.padding(24.dp)
+        ) {
+            // App Dynamic Center Logo with shadow and border glow
+            androidx.compose.foundation.Image(
+                painter = androidx.compose.ui.res.painterResource(id = com.example.R.drawable.img_app_icon),
+                contentDescription = "MASSARIV Logo",
+                modifier = Modifier
+                    .size(160.dp)
+                    .clip(RoundedCornerShape(36.dp))
+                    .border(
+                        BorderStroke(1.5.dp, Brush.linearGradient(listOf(Color(0xFF0D9488), Color(0xFF10B981)))),
+                        RoundedCornerShape(36.dp)
+                    )
+            )
+
+            Spacer(modifier = Modifier.height(32.dp))
+
+            // Premium Arabic & English Brand Title
+            Text(
+                text = if (lang == "ar") "مصاريف" else "MASSARIV",
+                color = Color.White,
+                fontSize = 32.sp,
+                fontWeight = FontWeight.Black,
+                letterSpacing = 4.sp
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            // Glowing Loader status
+            Text(
+                text = loadingText,
+                color = Color(0xFF0D9488),
+                fontSize = 14.sp,
+                fontWeight = FontWeight.Medium,
+                letterSpacing = 1.sp
+            )
+
+            Spacer(modifier = Modifier.height(36.dp))
+
+            // Beautiful Circular Loader with glowing thickness
+            CircularProgressIndicator(
+                color = Color(0xFF10B981),
+                strokeWidth = 3.dp,
+                modifier = Modifier.size(28.dp)
+            )
+        }
+
+        // Bottom Secure Watermark
+        Row(
+            modifier = Modifier
+                .align(Alignment.BottomCenter)
+                .padding(bottom = 48.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Default.Lock,
+                contentDescription = "Encrypted",
+                tint = Color(0xFF10B981).copy(alpha = 0.6f),
+                modifier = Modifier.size(14.dp)
+            )
+            Text(
+                text = securityText,
+                color = Color.White.copy(alpha = 0.5f),
+                fontSize = 11.sp,
+                fontWeight = FontWeight.SemiBold,
+                letterSpacing = 0.5.sp
+            )
         }
     }
 }
@@ -599,7 +712,7 @@ fun DashboardScreen(viewModel: FinanceViewModel) {
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.TrendingUp, contentDescription = null, tint = SafeGreen, modifier = Modifier.size(16.dp))
+                        Icon(Icons.AutoMirrored.Filled.TrendingUp, contentDescription = null, tint = SafeGreen, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(LocalizedStrings.get("total_income", lang), fontSize = 12.sp, color = SoftGray)
                     }
@@ -616,7 +729,7 @@ fun DashboardScreen(viewModel: FinanceViewModel) {
             ) {
                 Column(modifier = Modifier.padding(16.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.TrendingDown, contentDescription = null, tint = WarningRed, modifier = Modifier.size(16.dp))
+                        Icon(Icons.AutoMirrored.Filled.TrendingDown, contentDescription = null, tint = WarningRed, modifier = Modifier.size(16.dp))
                         Spacer(modifier = Modifier.width(6.dp))
                         Text(LocalizedStrings.get("total_expense", lang), fontSize = 12.sp, color = SoftGray)
                     }
@@ -1163,7 +1276,7 @@ fun TransactionCard(
                     contentAlignment = Alignment.Center
                 ) {
                     Icon(
-                        imageVector = if (isExpense) Icons.Default.TrendingDown else Icons.Default.TrendingUp,
+                        imageVector = if (isExpense) Icons.AutoMirrored.Filled.TrendingDown else Icons.AutoMirrored.Filled.TrendingUp,
                         contentDescription = null,
                         tint = if (isExpense) WarningRed else SafeGreen,
                         modifier = Modifier.size(20.dp)
@@ -1703,7 +1816,7 @@ fun AiAssistantScreen(viewModel: FinanceViewModel) {
             }
         }
 
-        Divider(color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(bottom = 12.dp))
+        HorizontalDivider(color = MaterialTheme.colorScheme.outline, modifier = Modifier.padding(bottom = 12.dp))
 
         // Preset Prompt Quick Chips
         val presetChips = listOf(
@@ -1824,7 +1937,7 @@ fun AiAssistantScreen(viewModel: FinanceViewModel) {
                     .size(48.dp)
                     .background(MaterialTheme.colorScheme.primary, RoundedCornerShape(12.dp))
             ) {
-                Icon(Icons.Default.Send, contentDescription = "Send", tint = Color.White)
+                Icon(Icons.AutoMirrored.Filled.Send, contentDescription = "Send", tint = Color.White)
             }
         }
     }
@@ -1882,7 +1995,7 @@ fun SettingsScreen(viewModel: FinanceViewModel) {
                     Text(LocalizedStrings.get("english", lang), color = if (lang == "en") MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
                     if (lang == "en") Icon(Icons.Default.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 }
-                Divider(color = cardBorder)
+                HorizontalDivider(color = cardBorder)
                 Row(
                     modifier = Modifier.fillMaxWidth().clickable { viewModel.updateLanguage("fr") }.padding(12.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -1891,7 +2004,7 @@ fun SettingsScreen(viewModel: FinanceViewModel) {
                     Text(LocalizedStrings.get("french", lang), color = if (lang == "fr") MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface)
                     if (lang == "fr") Icon(Icons.Default.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                 }
-                Divider(color = cardBorder)
+                HorizontalDivider(color = cardBorder)
                 Row(
                     modifier = Modifier.fillMaxWidth().clickable { viewModel.updateLanguage("ar") }.padding(12.dp),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -1998,7 +2111,7 @@ fun SettingsScreen(viewModel: FinanceViewModel) {
                         Icon(Icons.Default.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     }
                 }
-                Divider(color = cardBorder)
+                HorizontalDivider(color = cardBorder)
 
                 // Dark Mode Option
                 Row(
@@ -2028,7 +2141,7 @@ fun SettingsScreen(viewModel: FinanceViewModel) {
                         Icon(Icons.Default.Check, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                     }
                 }
-                Divider(color = cardBorder)
+                HorizontalDivider(color = cardBorder)
 
                 // High Contrast Mode Option
                 Row(
@@ -2088,7 +2201,7 @@ fun SettingsScreen(viewModel: FinanceViewModel) {
                         colors = SwitchDefaults.colors(checkedThumbColor = MaterialTheme.colorScheme.primary)
                     )
                 }
-                Divider(color = cardBorder)
+                HorizontalDivider(color = cardBorder)
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
@@ -2132,7 +2245,7 @@ fun SettingsScreen(viewModel: FinanceViewModel) {
                     }
                 }
 
-                Divider(color = cardBorder)
+                HorizontalDivider(color = cardBorder)
 
                 // Sync Slices Action
                 Column {
